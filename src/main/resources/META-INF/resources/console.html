@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Page Layout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e0ffe0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            display: grid;
+            grid-template-areas: 
+                "brain-section video-feed"
+                "beatbox mixer"
+                "gallery mixer";
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .brain-section {
+            grid-area: brain-section;
+            border: 2px solid black;
+            padding: 10px;
+        }
+        .video-feed {
+            grid-area: video-feed;
+            border: 2px solid black;
+            padding: 10px;
+        }
+        .beatbox {
+            grid-area: beatbox;
+            border: 2px solid black;
+            padding: 10px;
+        }
+        .mixer {
+            grid-area: mixer;
+            border: 2px solid black;
+            padding: 10px;
+        }
+        .art-gallery {
+            grid-area: gallery;
+            border: 2px solid black;
+            padding: 10px;
+        }
+        .mixer .track {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .mixer .track input[type="range"] {
+            margin-right: 10px;
+            flex-grow: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="brain-section">
+            <h3>Brain Recorder</h3>
+            <button>Record Brain</button>
+            <div>
+                <label>Band:</label><br>
+                <input type="radio" name="band" id="delta"><label for="delta">Delta</label>
+                <input type="radio" name="band" id="theta"><label for="theta">Theta</label>
+                <input type="radio" name="band" id="alpha"><label for="alpha">Alpha</label>
+                <input type="radio" name="band" id="beta"><label for="beta">Beta</label>
+                <input type="radio" name="band" id="gamma"><label for="gamma">Gamma</label>
+            </div>
+            <div>
+                <label>GenAI Output:</label><br>
+                <input type="radio" name="genai" id="music"><label for="music">Music</label>
+                <input type="radio" name="genai" id="image"><label for="image">Image</label>
+            </div>
+            <button>Add Sample to Mixer</button>
+            <br><br>
+            <button>Record Mic</button>
+            <button>Brain Tune Overlay</button>
+        </div>
+
+        <div class="video-feed">
+            <h3>Video Feed</h3>
+            <div style="border: 1px solid black; height: 200px; background-color: white;"></div>
+        </div>
+
+        <div class="beatbox">
+            <h3>Beatbox</h3>
+            <button>Start/Stop</button>
+            <div>
+                <label>BPM:</label>
+                <input type="range" min="60" max="180" value="120">
+                <span>120</span>
+            </div>
+        </div>
+
+        <div class="mixer">
+            <h3>Mixer</h3>
+            <div class="track">
+                <input type="range" min="0" max="100">
+                <button>Play</button>
+            </div>
+            <div class="track">
+                <input type="range" min="0" max="100">
+                <button>Play</button>
+            </div>
+            <div class="track">
+                <input type="range" min="0" max="100">
+                <button>Play</button>
+            </div>
+            <div class="track">
+                <input type="range" min="0" max="100">
+                <button>Play</button>
+            </div>
+        </div>
+
+        <div class="art-gallery">
+            <h3>Art Gallery</h3>
+            <div style="border: 1px solid black; height: 150px; background-color: white;"></div>
+        </div>
+    </div>
+</body>
+</html>

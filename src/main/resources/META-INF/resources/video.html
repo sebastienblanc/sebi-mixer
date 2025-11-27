@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vintage Webcam</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #000;
+            color: #fff;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .webcam-container {
+            position: relative;
+            width: 640px;
+            height: 480px;
+            background: #222;
+            border: 15px solid #654321; /* Old TV frame color */
+            border-radius: 30px; /* Rounded corners */
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.5), inset 0 0 10px rgba(0, 0, 0, 0.8);
+            overflow: hidden;
+        }
+
+        .webcam-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                rgba(0, 255, 0, 0.05) 0px,
+                rgba(0, 255, 0, 0.05) 2px,
+                transparent 3px
+            );
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.5) brightness(0.8) saturate(0.6) hue-rotate(-10deg);
+        }
+
+        .crt {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 255, 0, 0.2), transparent 60%);
+            mix-blend-mode: screen;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .vertical-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                transparent,
+                rgba(0, 255, 0, 0.05) 1px,
+                transparent 2px
+            );
+            animation: moveOverlay 2s linear infinite;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        @keyframes moveOverlay {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(100%);
+            }
+        }
+
+        .switch {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 50px;
+            background: linear-gradient(to bottom, #aaa, #666);
+            border: 3px solid #444;
+            border-radius: 10px;
+            box-shadow: inset 0 0 5px #222, 0 5px 5px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .switch::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #ddd, #999);
+            border-radius: 50%;
+            border: 2px solid #444;
+            box-shadow: inset 0 0 5px #222;
+            transition: transform 0.3s;
+        }
+
+        .switch.on::before {
+            transform: translateX(-50%) translateY(20px);
+        }
+
+        .switch span {
+            position: absolute;
+            bottom: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="webcam-container">
+        <video id="webcam" autoplay playsinline></video>
+        <div class="crt"></div>
+        <div class="vertical-overlay"></div>
+        <div class="switch" id="toggle">
+            <span>OFF</span>
+        </div>
+    </div>
+
+    <script>
+        const webcam = document.getElementById('webcam');
+        const toggleSwitch = document.getElementById('toggle');
+        const switchLabel = toggleSwitch.querySelector('span');
+
+        let stream = null;
+
+        async function startWebcam() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                webcam.srcObject = stream;
+                switchLabel.textContent = 'ON';
+                toggleSwitch.classList.add('on');
+            } catch (err) {
+                console.error('Error accessing webcam:', err);
+                alert('Unable to access the webcam.');
+            }
+        }
+
+        function stopWebcam() {
+            if (stream) {
+                const tracks = stream.getTracks();
+                tracks.forEach(track => track.stop());
+                webcam.srcObject = null;
+                switchLabel.textContent = 'OFF';
+                toggleSwitch.classList.remove('on');
+            }
+        }
+
+        toggleSwitch.addEventListener('click', () => {
+            if (stream) {
+                stopWebcam();
+            } else {
+                startWebcam();
+            }
+        });
+    </script>
+</body>
+</html>

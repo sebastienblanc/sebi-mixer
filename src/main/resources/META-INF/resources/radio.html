@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vintage Amplifier with Labels</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #222;
+            color: #ddd;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .amplifier-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .amplifier-button {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            background: #444;
+            border: 3px solid #666;
+            border-radius: 50%;
+            box-shadow: inset -2px -2px 4px #000, inset 2px 2px 4px #888;
+            cursor: pointer;
+        }
+
+        .amplifier-button .jack-port {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: #000;
+            border: 2px solid #666;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .amplifier-button input[type="radio"] {
+            display: none;
+        }
+
+        .amplifier-button input[type="radio"]:checked + .jack-port {
+            background-color: #0f0;
+        }
+
+        .amplifier-label {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Vintage Amplifier with Labels</h1>
+    <p>Select an option below by clicking the labeled buttons!</p>
+
+    <div class="amplifier-container">
+        <label class="amplifier-button">
+            <input type="radio" name="amp" />
+            <div class="jack-port"></div>
+            <div class="amplifier-label">Option 1</div>
+        </label>
+        <label class="amplifier-button">
+            <input type="radio" name="amp" />
+            <div class="jack-port"></div>
+            <div class="amplifier-label">Option 2</div>
+        </label>
+        <label class="amplifier-button">
+            <input type="radio" name="amp" />
+            <div class="jack-port"></div>
+            <div class="amplifier-label">Option 3</div>
+        </label>
+    </div>
+</body>
+</html>
